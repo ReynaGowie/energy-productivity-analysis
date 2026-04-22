@@ -1,0 +1,7 @@
+metric,value
+weighted_mean_sleep_hours,7.9069173325105035
+weighted_mean_work_hours,7.596846734800527
+weighted_std_sleep_hours,1.818271223659364
+weighted_std_work_hours,3.015545981382126
+weighted_percent_work_8_plus_hours,51.766579321952065
+weighted_percent_sleep_less_than_7,24.733534727969833

@@ -1,0 +1,28 @@
+category,variable,description,type,notes
+survey_weights,TUFNWGTP,ATUS final weight - Primary survey weight for population estimates,weight,Use for weighted descriptive statistics
+survey_weights,TU20FWGT,ATUS final weight with method used for 2020 pandemic - Alternative weight for pandemic period,weight,Use for 2020+ analyses if pandemic methodology is relevant
+day_of_week,TUDIARYDAY,"Day of the week of diary day (1=Sunday, 2=Monday, ..., 7=Saturday)",categorical,Can be used to create weekday/weekend indicator
+day_of_week,TRHOLIDAY,Flag to indicate if diary day was a holiday,binary,Important for distinguishing regular vs holiday patterns
+demographics_age,TEAGE,Edited: age of respondent,continuous,"Can be categorized into age groups (e.g., 18-24, 25-34, 35-44, 45-54, 55-64, 65+)"
+demographics_sex,TESEX,"Edited: sex of respondent (1=Male, 2=Female)",categorical,Binary indicator for sex-based comparisons
+employment_status,TELFS,"Edited: labor force status (1=Employed, 2=Unemployed, 3=Not in labor force)",categorical,Primary employment status indicator
+employment_status,TESPEMPNOT,Edited: employment status of spouse or unmarried partner,categorical,Useful for household-level analysis
+labor_force_indicators,TRDPFTPT,"Full time or part time employment status of respondent (1=Full-time, 2=Part-time, -1=Not applicable)",categorical,Distinguishes full-time vs part-time workers
+labor_force_indicators,TRSPFTPT,Full time or part time employment status of spouse or unmarried partner,categorical,Spouse/partner employment intensity
+labor_force_indicators,TEMJOT,"Edited: in the last seven days did you have more than one job? (1=Yes, 2=No)",binary,Multiple job holder indicator
+labor_force_indicators,TEHRUSLT,Edited: total hours usually worked per week (sum of TEHRUSL1 and TEHRUSL2),continuous,Usual weekly work hours for employed respondents
+sleep_timing,t010101,Sleeping - total minutes spent sleeping,continuous (minutes),Primary sleep variable. Can convert to hours (divide by 60)
+sleep_timing,t010102,Sleeplessness - minutes spent unable to sleep,continuous (minutes),May indicate sleep quality issues
+sleep_timing,t010199,"Sleeping, n.e.c. (not elsewhere classified) - other sleep-related activities",continuous (minutes),Minor sleep-related activities
+work_timing,t050101,"Work, main job - minutes spent working at main job",continuous (minutes),Primary work variable. Can convert to hours (divide by 60)
+work_timing,t050102,"Work, other job(s) - minutes spent working at other jobs",continuous (minutes),Secondary job work time. Add to t050101 for total work time
+work_timing,t050103,Security procedures related to work - minutes on work-related security,continuous (minutes),Work-related but not productive work time
+work_timing,t050189,"Working, n.e.c. - other work-related activities",continuous (minutes),Miscellaneous work activities
+work_timing,t180501,Travel related to working - minutes spent commuting to/from work,continuous (minutes),Commute time. Important for total work-related time
+work_timing,t180502,Travel related to work-related activities - minutes traveling for work-related business,continuous (minutes),Business travel time
+additional_demographics,PEEDUCA,Edited: highest level of school completed or highest degree received,categorical,Education level - useful control variable
+additional_demographics,PTDTRACE,Race (topcoded),categorical,Race/ethnicity - useful control variable
+additional_demographics,PEHSPNON,"Edited: are you Spanish, Hispanic, or Latino?",categorical,Hispanic origin - useful control variable
+additional_demographics,TRCHILDNUM,Number of household children under 18,continuous,Household composition - may affect sleep/work patterns
+additional_demographics,TRYHHCHILD,Age of youngest household child under 18,continuous,Presence of young children may affect sleep/work patterns
+additional_demographics,TUYEAR,Year of diary day,categorical,Year indicator - useful for time trends or period effects

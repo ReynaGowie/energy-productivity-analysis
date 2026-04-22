@@ -1,0 +1,3 @@
+employment_type,weighted_mean_sleep_hours,weighted_mean_work_hours,weighted_std_sleep_hours,weighted_std_work_hours
+Full-time,7.795551948987427,8.089041932397357,1.7710083719211214,2.838213777673126
+Part-time,8.417156598914316,5.3610797984995076,1.9407322285848239,2.723586522567377

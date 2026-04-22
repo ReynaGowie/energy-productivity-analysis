@@ -1,0 +1,5 @@
+period,metric,weighted_mean
+weekday,sleep_hours,8.430791475253022
+weekday,work_hours,4.147464429434165
+weekend,sleep_hours,9.33685245729838
+weekend,work_hours,1.164021666085809

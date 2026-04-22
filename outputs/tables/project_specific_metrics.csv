@@ -1,0 +1,8 @@
+metric,value,description
+pct_full_sample_zero_work,62.81842346761179,Percent of full sample with work_hours == 0
+pct_active_workers_work_8plus,46.12970488733803,Percent of active workers with work_hours >= 8
+pct_full_sample_sleep_lt7,8.674171703427106,Percent of full sample with sleep_hours < 7
+pct_full_sample_sleep_gt9,56.803977722223976,Percent of full sample with sleep_hours > 9
+pct_active_workers_sleep_lt7,13.066235451818123,Percent of active workers with sleep_hours < 7
+pct_active_workers_sleep_gt9,40.10404476690994,Percent of active workers with sleep_hours > 9
+correlation_sleep_work_active,-0.3441187728879577,Correlation between sleep_hours and work_hours (active workers)

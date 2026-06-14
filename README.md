@@ -3,7 +3,7 @@
 > A data-driven analysis of why time is a poor proxy for human capacity.
 
 ## Overview
-Productivity systems assume consistent schedules and linear time-capacity relationships. This project tests those assumptions using 240,000+ observations from the American Time Use Survey (ATUS), examining whether human sleep and work patterns align with productivity system models. The analysis is fully reproducible and supported by a complete code pipeline (see How to Reproduce below).
+Productivity systems assume consistent schedules and linear time-capacity relationships. This project tests those assumptions using 244,000+ observations from the American Time Use Survey (ATUS), examining whether human sleep and work patterns align with productivity system models. The analysis is fully reproducible and supported by a complete code pipeline (see How to Reproduce below).
 
 ## Key Insight
 Human behavior is not only variable but nonlinear. The impact of work on sleep accelerates at higher levels of work, indicating that time cannot be treated as a linear proxy for capacity.
@@ -27,7 +27,7 @@ Most productivity systems, AI scheduling tools, and time management frameworks t
 ## Key Findings
 
 ### 1. Extreme Variability
-- 57% of observations include zero work hours
+- 63% of diary days include zero work hours (unweighted; 57% population-weighted)
 - Sleep and work patterns vary widely across individuals
 - No single "typical" schedule exists in the data
 
@@ -44,7 +44,8 @@ Most productivity systems, AI scheduling tools, and time management frameworks t
 - The relationship is nonlinear and concave downward: each additional work hour costs more sleep at higher total work levels
 
 ### 4. Structural Differences
-- Weekend sleep increases by ~0.9 hours
+- Weekends add ~0.3 hours (~20 min) of sleep, holding work hours and other factors constant (regression coefficient = +0.335)
+- The raw weekday-to-weekend gap is larger (~0.9 hours), but most of it is mediated by reduced weekend work — the ~0.3 hour effect is what remains independent of work hours
 - Temporal structure significantly affects sleep patterns independent of work hours
 
 > Overall: Human behavior is structured but not standardized, and constrained in nonlinear ways.
@@ -129,12 +130,21 @@ energy-productivity-analysis/
 pip install -r requirements.txt
 
 # Run analysis in order
-python scripts/process_atus_sleep_work.py
-python scripts/prepare_weighted_stats.py
+# 1. Build cleaned datasets (sleeping-only sleep = ATUS code t010101)
+python scripts/process_atus_sleep_work.py        # → atus_sleep_work.csv
+python scripts/filter_active_workers.py          # → atus_sleep_work_active.csv
+python scripts/prepare_weighted_stats.py         # → atus_prepared.csv + weighted stats
+
+# 2. Descriptive and subgroup analysis
 python scripts/subgroup_weighted_stats.py
+
+# 3. Regression models
 python scripts/run_weighted_regression.py
 python scripts/run_regression_with_squared_term.py
-python scripts/visualize_nonlinear_relationship.py
+python scripts/calculate_marginal_thresholds.py  # → 6.86 / 9.80 hour thresholds
+
+# 4. Figures (all four embedded above)
+python scripts/create_redesigned_visualizations.py
 ```
 
 ## Implications

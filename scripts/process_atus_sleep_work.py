@@ -17,17 +17,21 @@ raw_file_path = os.path.abspath(raw_file_path)
 df = pd.read_csv(raw_file_path, delimiter=",")
 print(f"✓ Loaded {df.shape[0]:,} rows × {df.shape[1]} columns")
 
-# Step 2: Identify columns starting with t01 (sleep/personal care) and t05 (work)
+# Step 2: Identify sleeping columns (t010101) and work columns (t05).
+# Note: use t010101 (Sleeping) ONLY, to match the weighted regression pipeline
+# (prepare_weighted_stats.py) and the paper's headline 7.91h figure. The broader
+# t01 group is all of Personal Care (grooming, health self-care, etc.) and would
+# overstate the recovery measure (~8.76h).
 print("\nStep 2: Identifying sleep and work activity columns...")
-t01_columns = [col for col in df.columns if col.startswith("t01")]
+sleep_columns = [col for col in df.columns if col.startswith("t010101")]
 t05_columns = [col for col in df.columns if col.startswith("t05")]
 
-print(f"✓ Found {len(t01_columns)} t01 columns (sleep/personal care)")
+print(f"✓ Found {len(sleep_columns)} sleeping column(s) (t010101)")
 print(f"✓ Found {len(t05_columns)} t05 columns (work)")
 
 # Step 3: Create total minutes columns
 print("\nStep 3: Calculating total minutes for sleep and work...")
-df['total_sleep_minutes'] = df[t01_columns].sum(axis=1)
+df['total_sleep_minutes'] = df[sleep_columns].sum(axis=1)
 df['total_work_minutes'] = df[t05_columns].sum(axis=1)
 print("✓ Created total_sleep_minutes and total_work_minutes")
 
